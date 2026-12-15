@@ -1,6 +1,6 @@
 # EVI-Inmobiliaria — Despliegue con Docker Compose
 
-Aplicación web de gestión inmobiliaria (**Spring Boot / Java 17** + **MySQL 8.0**) desplegada mediante **Docker Compose** utilizando la imagen pública `ghcr.io/aldese/inmobiliaria-tp:1.0.0` y la imagen oficial `mysql:8.0`.
+Aplicación web de gestión inmobiliaria que hicimos para DESI(**Spring Boot / Java 17** + **MySQL 8.0**) desplegada mediante **Docker Compose** utilizando la imagen pública `ghcr.io/aldese/inmobiliaria-tp:1.0.0` y la imagen oficial `mysql:8.0`.
 
 > **Nota sobre IP y portabilidad:** La dirección `192.168.0.146` corresponde a la máquina virtual utilizada durante la prueba local. Al reproducir este despliegue en otra computadora o entorno, utilizá la IP del host correspondiente o `http://localhost:8080`.
 
