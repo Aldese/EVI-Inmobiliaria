@@ -1,0 +1,64 @@
+<mxfile host="Electron">
+  <diagram name="Página-1" id="vx2SY_ua-VWyVrenhFEw">
+    <mxGraphModel dx="1330" dy="541" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1F2937;" value="EVI-Inmobiliaria - Arquitectura de Despliegue (Docker Compose)" vertex="1">
+          <mxGeometry height="35" width="900" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft:12;spacingTop:8;fontStyle=1;fontSize=13;fontColor=#334155;" value="Origen y Registro (Fuera del Host)" vertex="1">
+          <mxGeometry height="310" width="420" x="40" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="gh_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" value="GitHub: Aldese/EVI-Inmobiliaria&#xa;Rama main: compose.yaml, Dockerfile,&#xa;.env.example (ficticio), .gitignore, docs/&#xa;(Sin .env real, sin codigo fuente)" vertex="1">
+          <mxGeometry height="100" width="360" x="70" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ghcr_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" value="GitHub Container Registry (GHCR)&#xa;ghcr.io/aldese/inmobiliaria-tp:1.0.0&#xa;Imagen publica Spring Boot + Java 17" vertex="1">
+          <mxGeometry height="100" width="360" x="70" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="client_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontColor=#1E293B;" value="Cliente / Navegador Web&lt;br&gt;Prueba actual: http://192.168.0.146:8080&lt;br&gt;Otro host : http://(IP-HOST):8080&lt;br&gt;o http://localhost:8080" vertex="1">
+          <mxGeometry height="120" width="420" x="40" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="note_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1.5;align=left;spacingLeft:10;fontSize=11;fontColor=#334155;" value="Nota de reproduccion y exposicion:&lt;br&gt;- 192.168.0.146 es la IP de la VM de prueba local.&lt;br&gt;- En otra maquina, usted clona el repo, crea su .env&lt;br&gt;  desde .env.example y levanta con su propia IP o localhost.&lt;br&gt;- MySQL (3306) no se publica al host; solo app (8080)." vertex="1">
+          <mxGeometry height="130" width="420" x="41" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="vm_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;verticalAlign=top;align=left;spacingLeft:12;spacingTop:8;fontStyle=1;fontSize=13;fontColor=#166534;" value="Host / VM (evi-inmobiliaria-vm - Docker Engine + Docker Compose)" vertex="1">
+          <mxGeometry height="655" width="1070" x="530" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="local_files" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.5;align=left;spacingLeft:10;fontSize=12;fontColor=#1E293B;" value="Archivos de configuracion en VM&#xa;- compose.yaml (versionado)&#xa;- .env (local, NO versionado, secretos reales)" vertex="1">
+          <mxGeometry height="105" width="310" x="565" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="net_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft:12;spacingTop:8;fontStyle=1;fontSize=12;fontColor=#065F46;" value="Red interna Docker Compose (evi-inmobiliaria_default)" vertex="1">
+          <mxGeometry height="430" width="660" x="565" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="app_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;align=left;spacingLeft:10;fontSize=12;fontColor=#1E293B;" value="Servicio: app (inmobiliaria-app)&#xa;Imagen: ghcr.io/aldese/inmobiliaria-tp:1.0.0&#xa;Spring Boot / Java 17 | restart: unless-stopped&#xa;Puerto contenedor: 8080 | Publicado: 8080:8080&#xa;Espera: db (condition: service_healthy)" vertex="1">
+          <mxGeometry height="135" width="590" x="600" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="db_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;strokeWidth=2;align=left;spacingLeft:10;fontSize=12;fontColor=#1E293B;" value="Servicio: db (inmobiliaria-db)&#xa;Imagen: mysql:8.0 | restart: unless-stopped&#xa;Puerto interno: 3306 (NO expuesto al host)&#xa;Healthcheck: mysqladmin ping | BD: inmobiliaria_tp" vertex="1">
+          <mxGeometry height="135" width="590" x="600" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="vol_node" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=2;fontSize=12;fontColor=#1E293B;" value="Volumen persistente&#xa;mysql_data&#xa;Montado en /var/lib/mysql&#xa;Conserva datos al hacer&#xa;docker compose down / up -d" vertex="1">
+          <mxGeometry height="155" width="265" x="1300" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gh_files" edge="1" parent="1" source="gh_node" style="endArrow=block;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=1.5;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;fontColor=#1D4ED8;" target="local_files" value="git clone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ghcr_app" edge="1" parent="1" source="ghcr_node" style="endArrow=block;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=1.5;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;fontColor=#1D4ED8;" target="app_node" value="docker compose pull">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_client_app" edge="1" parent="1" source="client_node" style="endArrow=block;html=1;rounded=0;strokeColor=#D97706;strokeWidth=2;exitX=1;exitY=0.35;entryX=0;entryY=0.5;fontSize=12;fontStyle=1;fontColor=#B45309;" target="app_node" value="HTTP :8080">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_db" edge="1" parent="1" source="app_node" style="endArrow=block;html=1;rounded=0;strokeColor=#4338CA;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;fontStyle=1;fontColor=#3730A3;" target="db_node" value="JDBC :3306 (red interna)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db_vol" edge="1" parent="1" source="db_node" style="endArrow=none;html=1;rounded=0;strokeColor=#CA8A04;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;fontStyle=1;fontColor=#A16207;" target="vol_node" value="Persistencia">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_files_compose" edge="1" parent="1" source="local_files" style="endArrow=block;html=1;rounded=0;strokeColor=#15803D;strokeWidth=1.5;dashed=1;exitX=0.5;exitY=1;entryX=0.2;entryY=0;fontSize=11;fontColor=#166534;" target="app_node" value="lee variables">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
