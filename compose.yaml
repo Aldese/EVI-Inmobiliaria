@@ -19,6 +19,9 @@ services:
       start_period: 15s
 
   app:
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: ghcr.io/aldese/inmobiliaria-tp:${APP_IMAGE_TAG:-1.0.0}
     container_name: inmobiliaria-app
     restart: unless-stopped
